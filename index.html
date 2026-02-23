@@ -34,12 +34,14 @@
         }
 
         /* --- Hero Section --- */
+        /* --- Hero Section --- */
         .hero {
-            height: 100vh;
+            height: 100vh; /* На ПК залишаємо на весь екран */
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
+            /* Стандартно для ПК: фото заповнює весь блок */
             background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('img/main.jpg') center/cover no-repeat;
             color: white;
             position: relative;
@@ -47,8 +49,30 @@
 
         .hero-content h1 {
             font-size: 4rem;
-            margin-bottom: 10px;
             letter-spacing: 5px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+        }
+
+        /* --- Адаптив для Мобільних (Телефони та Планшети) --- */
+        @media (max-width: 768px) {
+            .hero {
+                height: 50vh; /* На телефоні робимо блок меншим */
+                /* Фото відображається ПОВНІСТЮ без обрізання */
+                background-size: contain; 
+                background-color: #fffafb; /* Світлий фон з боків, якщо фото вузьке */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+                /* Змінюємо колір тексту на акцентний, якщо фото на білому фоні */
+                color: var(--accent-color); 
+                text-shadow: none;
+                position: absolute;
+                bottom: -40px; /* Виносимо заголовок під фото */
+                width: 100%;
+            }
+            .container {
+                margin-top: 80px; /* Робимо відступ для тексту, що винесли */
+            }
         }
 
         /* --- Gallery Section --- */
